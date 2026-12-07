@@ -1,0 +1,1 @@
+var e=/^audio\/(se|bgm)\/(SE|BGM)\d{2}\.m4a$/;async function t(t){if(!e.test(t))return null;let n=new URL(t,document.baseURI);if(n.origin!==window.location.origin)return null;try{let e=await fetch(n.href,{method:`GET`,credentials:`same-origin`});return e.ok?await e.arrayBuffer():null}catch{return null}}export{t as readAudio};
